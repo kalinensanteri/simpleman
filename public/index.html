@@ -23,12 +23,9 @@
   /* Desktop zoom depends on the screen (see the script); the script sets these so the logo
      always sits ~31px from the top-left corner at the same on-screen size */
   .logo  { left: var(--logo-left, -173px); top: var(--logo-top, 52px); width: var(--logo-w, 112px); }
-  /* Screen 1: the opening line alone, centred on the grid centre line (x 697); --title-top is set by the script */
-  .title { left: 0; width: 1394px; top: var(--title-top, 274px); text-align: center; font-size: 40px; line-height: 48px; white-space: nowrap; }
-  .m .title { left: 97px; width: 1200px; white-space: normal; font-size: 64px; line-height: 76px; }
-
-  /* Artboard 577: the row of walking figures, centred above the photo grid (x 697), 60px above the first row */
-  .figures { left: 247px; top: 260.5px; width: 900px; }
+  /* Screen 1: the hand-lettered mission sentence (Artboard 72) alone, centred on the grid centre line (x 697); --title-top is set by the script */
+  .title { left: 397px; width: 600px; height: 209px; top: var(--title-top, 274px); }
+  .m .title { left: 147px; width: 1100px; height: 383px; }
 
   .tile { border: 2px solid #707070; object-fit: cover; }
   /* Row 1: the four meal photos in one line; row 2: nutrition label (left) and ingredients (right) */
@@ -73,9 +70,8 @@
 <body>
 <div class="page" id="page">
   <img class="abs logo" src="img/hat.png" alt="Simpleman">
-  <p class="abs title">Once upon a time, there was a man who preferred his things... simple.</p>
+  <img class="abs title" src="img/mission.png" alt="Wherever people put their minds and bodies on the line at work, nutritious, minimally processed food should be available.">
 
-  <img class="abs below figures" src="img/figures.png" alt="">
 
   <img class="abs below tile grid meal-c" src="img/meal1.jpg" alt="Chicken bowl">
   <img class="abs below tile grid meal-d" src="img/meal2.jpg" alt="Chicken bowl from above">
@@ -98,13 +94,13 @@
   (function () {
     var page = document.getElementById('page');
     var title = page.querySelector('.title');
-    // Two screens on every device. Screen 1 = logo + the opening line, centred. Screen 2 = the
+    // Two screens on every device. Screen 1 = logo + the mission sentence, centred. Screen 2 = the
     // text, photos and footer, zoomed so the whole block fits the screen height and centred.
     //   Desktop: never wider than ~65% of the screen, so there are wide side margins.
     //   Phone:   the photo grid fills the width with ~24px side margins.
-    var CONTENT_TOP = 261;  // top of the figures drawing above the first photo row
-    var CONTENT_H = 1339;   // figures drawing down to the footer
-    var FIT_H = 1510;       // CONTENT_H plus breathing room above and below
+    var CONTENT_TOP = 568;  // top of the meal photo row
+    var CONTENT_H = 1032;   // meal photo row down to the footer
+    var FIT_H = 1203;       // CONTENT_H plus breathing room above and below
     var CENTER_X = 697;     // horizontal centre of the photo grid
     var DESKTOP = { maxW: 1820, logo: { left: 36, top: 32, w: 52 } };
     var PHONE   = { maxW: 1362, logo: { left: 24, top: 24, w: 40 } };
