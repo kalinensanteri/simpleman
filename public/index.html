@@ -55,12 +55,11 @@
 
 
   /* Footer: "contact us", the flower drawing and "pursuit of real" sit on one line */
-  /* Footer row and "Made In Finland" share the photo grid's centre line (x 697) */
+  /* The footer row shares the photo grid's centre line (x 697) */
   .footer { left: 0; top: 1560px; width: 1394px; height: 40px; display: flex; justify-content: center; align-items: flex-end; }
   .footer a { color: #111; text-decoration: none; font-size: 27.5px; line-height: 27.5px; white-space: nowrap; }
   .footer a:hover { text-decoration: underline; }
   .footer img { display: block; width: 39.5px; margin: 0 24.5px 2px 13.5px; }
-  .made { left: 0; top: 1623.7px; width: 1394px; text-align: center; font: 18.4px/18.4px 'Times New Roman', Tinos, Times, serif; color: #8a8a8a; }
 
   /* Intro (desktop and phone): the first screen shows only the logo and the title (centred
      vertically); everything marked .below is pushed under the fold by --shift and fades in
@@ -94,7 +93,6 @@
   <div class="abs below grid joinwrap"><a href="waitlist.html">join waitlist</a></div>
 
   <nav class="abs below footer"><a href="contact.html">contact us</a><img src="img/flower.png" alt=""><a href="manifesto.html">pursuit of real</a></nav>
-  <p class="abs below made">Made In Finland</p>
 </div>
 <script>
   (function () {
@@ -105,8 +103,8 @@
     //   Desktop: never wider than ~65% of the screen, so there are wide side margins.
     //   Phone:   the photo grid fills the width with ~24px side margins.
     var CONTENT_TOP = 261;  // top of the figures drawing above the first photo row
-    var CONTENT_H = 1377;   // figures drawing down to "Made In Finland"
-    var FIT_H = 1548;       // CONTENT_H plus breathing room above and below
+    var CONTENT_H = 1339;   // figures drawing down to the footer
+    var FIT_H = 1510;       // CONTENT_H plus breathing room above and below
     var CENTER_X = 697;     // horizontal centre of the photo grid
     var DESKTOP = { maxW: 1820, logo: { left: 36, top: 32, w: 52 } };
     var PHONE   = { maxW: 1362, logo: { left: 24, top: 24, w: 40 } };
