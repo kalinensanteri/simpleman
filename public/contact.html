@@ -23,7 +23,7 @@
   .home { left: 24.4px; top: 34px; width: 130px; }   /* 36px on screen after the 11.6px centring shift */
 
   /* Layout from the new "Desktop - 34.png": text only, the intro the same size as the names */
-  .intro { left: 481.7px; top: 246.7px; font-size: 17px; line-height: 19.7px; white-space: nowrap; }
+  .intro { left: 481.7px; top: 200px; width: 290px; }   /* handwritten "We are a two-person team…" */
 
   .name  { top: 359px; font-size: 17px; line-height: 17px; white-space: nowrap; }
   .email { top: 377.5px; font-size: 17px; line-height: 17px; white-space: nowrap; color: #b8b8b8; text-decoration: none; }
@@ -55,33 +55,33 @@
 
   /* Phone layout (< 700px): the script zooms onto the content column (x 461–943), so these
      artboard sizes appear ~78% as large on a 375px-wide phone. The two people are stacked. */
-  .page.m { height: 880px; }
+  .page.m { height: 945px; }
   .m .home { left: 481.7px; top: 30px; width: 150px; }
-  .m .intro { top: 130px; font-size: 20px; line-height: 25px; }
+  .m .intro { top: 105px; width: 350px; }
   .m .name  { font-size: 20px; line-height: 20px; }
   .m .email { font-size: 20px; line-height: 20px; }
-  .m .n1 { top: 220px; } .m .e1 { top: 244px; }
+  .m .n1 { top: 285px; } .m .e1 { top: 309px; }
   .m .n2, .m .e2 { left: 481.7px; }
-  .m .n2 { top: 290px; } .m .e2 { top: 314px; }
+  .m .n2 { top: 355px; } .m .e2 { top: 379px; }
   /* Form text stays >= 16px on screen so iOS doesn't zoom in when a field is tapped */
-  .m .ask { top: 383px; height: 30px; }
-  .m .ph-name { top: 440.5px; height: 17px; }
-  .m .ph-org { top: 486px; height: 51px; }
-  .m .ph-email { top: 542.6px; height: 27px; }
-  .m .ph-msg { top: 603px; height: 36px; }
+  .m .ask { top: 448px; height: 30px; }
+  .m .ph-name { top: 505.5px; height: 17px; }
+  .m .ph-org { top: 551px; height: 51px; }
+  .m .ph-email { top: 607.6px; height: 27px; }
+  .m .ph-msg { top: 668px; height: 36px; }
   .m .send img { height: 28px; }
   .m .field { height: 46px; font-size: 21px; }
-  .m .f1 { top: 426px; } .m .f2 { top: 482px; } .m .f3 { top: 538px; }
-  .m textarea.field { top: 594px; height: 120px; line-height: 26px; }
-  .m .send { top: 730px; width: 110px; height: 44px; font-size: 21px; line-height: 40px; }
-  .m .note { left: 481.7px; top: 790px; font-size: 18px; white-space: normal; width: 442px; }
+  .m .f1 { top: 491px; } .m .f2 { top: 547px; } .m .f3 { top: 603px; }
+  .m textarea.field { top: 659px; height: 120px; line-height: 26px; }
+  .m .send { top: 795px; width: 110px; height: 44px; font-size: 21px; line-height: 40px; }
+  .m .note { left: 481.7px; top: 855px; font-size: 18px; white-space: normal; width: 442px; }
 </style>
 </head>
 <body>
 <div class="page" id="page">
   <a href="index.html" aria-label="Simpleman home"><img class="abs home" src="img/wordmark41.png" alt="simpleman"></a>
 
-  <p class="abs intro">We are a two-person team located in Helsinki, Finland.<br>You can contact us on any matters.</p>
+  <img class="abs intro" src="img/c-intro.png" alt="We are a two-person team located in Helsinki, Finland. You can contact us on any matters.">
 
   <p class="abs name n1">Niilo Tallberg</p>
   <a class="abs email e1" href="mailto:tallbergniilo@gmail.com">tallbergniilo@gmail.com</a>
@@ -106,7 +106,7 @@
     var page = document.getElementById('page');
     // Desktop: show the whole 1440px artboard. Phone: zoom onto the content column.
     // DESKTOP x shifts the form column (481.7 + 446px wide) to the exact centre of the screen
-    var DESKTOP = { x: -11.6, w: 1440, h: 880 }, PHONE = { x: 461, w: 482, h: 880 };
+    var DESKTOP = { x: -11.6, w: 1440, h: 880 }, PHONE = { x: 461, w: 482, h: 945 };
     function fit() {
       var vw = document.documentElement.clientWidth;
       var phone = vw < 700, v = phone ? PHONE : DESKTOP, s = vw / v.w;
