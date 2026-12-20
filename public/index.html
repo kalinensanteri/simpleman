@@ -16,7 +16,7 @@
   body { font-family: 'Times New Roman', Tinos, Times, serif; color: #111; }
 
   /* Desktop: 1448px artboard measured from "Desktop - 41.jpg" (exported at 3x), scaled to fit the
-     screen width (never above 100%) and centred. */
+     full screen width, so it grows on large monitors too (the images are 3x, so they stay sharp). */
   .page { position: relative; width: 1448px; height: 2160px; transform-origin: 0 0; }
   .abs { position: absolute; display: block; }
 
@@ -126,8 +126,8 @@
         page.style.transform = 'none';
         document.body.style.height = 'auto';
       } else {
-        var s = Math.min(vw / W, 1);
-        var x = (vw - W * s) / 2 / s;   // centre the artboard when the screen is wider than it
+        var s = vw / W;
+        var x = 0;
         page.style.transform = 'scale(' + s + ') translateX(' + x + 'px)';
         document.body.style.height = (H * s) + 'px';
       }
