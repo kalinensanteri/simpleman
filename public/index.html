@@ -17,7 +17,7 @@
 
   /* Desktop: 1448px artboard measured from "Desktop - 41.jpg" (exported at 3x), scaled to fit the
      full screen width, so it grows on large monitors too (the images are 3x, so they stay sharp). */
-  .page { position: relative; width: 1448px; height: 2081px; transform-origin: 0 0; }
+  .page { position: relative; width: 1448px; height: 2024px; transform-origin: 0 0; }
   .abs { position: absolute; display: block; }
 
   .wordmark { left: 136.7px; top: 225px; width: 340px; }
@@ -29,11 +29,10 @@
   .boxes { display: none; }
 
   /* Bigger two-line lead-in to the dishes, underlined with the pen line from Artboard191 */
-  .intro { left: 504px; top: 1080px; width: 440px; }   /* handwritten, from Artboard343 */
-  .rule { left: 444px; top: 1282px; width: 560px; height: 2.5px; }
+  .intro { left: 544px; top: 1080px; width: 360px; }   /* handwritten, from Artboard343 */
 
   /* SM I / II / III: three columns between four hand-drawn lines */
-  .dishes { left: 211.7px; top: 1412px; width: 1038px; height: 266px; }
+  .dishes { left: 211.7px; top: 1340px; width: 1038px; height: 266px; }
   .dishes .line { position: absolute; top: 0; width: 5.67px; height: 100%; }
   .dishes .l1 { left: 0; } .dishes .l2 { left: 33.14%; } .dishes .l3 { left: 66.28%; } .dishes .l4 { left: calc(100% - 5.67px); }
   /* Top and bottom pen lines (Artboard191) close the columns into three boxes */
@@ -45,20 +44,13 @@
 
   /* Invitation to talk, under the dishes: same centred typed style as the intro, with an outlined
      button */
-  .talk { left: 404px; top: 1788px; width: 640px; text-align: center; font-size: 27px; line-height: 34px; }
-  .talkbtn { left: 0; width: 1448px; top: 1927px; text-align: center; }
+  .talk { left: 404px; top: 1716px; width: 640px; text-align: center; font-size: 27px; line-height: 34px; }
+  .talkbtn { left: 0; width: 1448px; top: 1855px; text-align: center; }
 
-  /* Outlined button under the invitation */
-  /* Hand-drawn frame like the ingredient boxes: the pen line from Artboard192 on all four sides */
-  .talkbtn a { display: inline-block; padding: 0 1.15em; height: 44px; color: #111; text-decoration: none; white-space: nowrap;
-    font: 21px/44px 'Times New Roman', Tinos, Times, serif;
-    background:
-      url(img/line-h.png) left top / 100% 2.5px no-repeat,
-      url(img/line-h.png) left bottom / 100% 2.5px no-repeat,
-      url(img/line-v.png) left top / 2.5px 100% no-repeat,
-      url(img/line-v.png) right top / 2.5px 100% no-repeat,
-      #fff; }
-  .talkbtn a:hover { background-color: #f2f2f2; }
+  /* Hand-drawn contact us button (Artboard356) */
+  .talkbtn a { display: inline-block; }
+  .talkbtn img { display: block; width: 200px; }
+  .talkbtn a:hover img { opacity: .7; }
 
   /* Phone layout (< 700px): plain top-to-bottom page at real size (no artboard scaling) */
   .page.m { width: auto; height: auto; padding: 40px 24px 56px; }
@@ -75,8 +67,7 @@
   .zoom.open { display: flex; }
   .zoom img { display: block; max-width: 100%; max-height: calc(100vh - 90px); }
   .zoom p { font-size: 15px; color: #888; }
-  .m .intro { display: block; width: 78%; margin: 52px auto 0; }
-  .m .rule { width: 86%; height: 1.5px; margin: 16px auto 0; }
+  .m .intro { display: block; width: 64%; margin: 52px auto 0; }
   .m .dishes { position: relative; left: 0; top: 0; width: 100%; height: 150px; margin: 40px 0 0; }
   .m .dishes .line { width: 4px; }
   .m .dishes .l4 { left: calc(100% - 4px); }
@@ -84,7 +75,7 @@
   .m .dishes .hline { height: 2px; }
   .m .talk { width: auto; margin: 56px 0 0; font-size: 19px; line-height: 24px; }
   .m .talkbtn { width: auto; margin: 20px 0 0; }
-  .m .talkbtn a { height: 40px; font-size: 18px; line-height: 40px; background-size: 100% 1.5px, 100% 1.5px, 1.5px 100%, 1.5px 100%; }
+  .m .talkbtn img { width: 150px; }
 </style>
 </head>
 <body>
@@ -99,7 +90,6 @@
   </div>
 
   <img class="abs intro" src="img/dishes-intro.png" alt="Out of these simple ingredients, we focus on making three of the most timeless and proven dishes.">
-  <img class="abs rule" src="img/line-long.png" alt="">
 
   <div class="abs dishes">
     <img class="line l1" src="img/vline.png" alt=""><img class="line l2" src="img/vline.png" alt=""><img class="line l3" src="img/vline.png" alt=""><img class="line l4" src="img/vline.png" alt="">
@@ -110,7 +100,7 @@
   </div>
 
   <p class="abs talk">If you’re frustrated with today’s food options and value chain, want to work with us, or would like to bring clean food to your institution, we’d love to talk.</p>
-  <div class="abs talkbtn"><a href="contact.html#message">contact us</a></div>
+  <div class="abs talkbtn"><a href="contact.html#message"><img src="img/contact-btn.png" alt="contact us"></a></div>
 
 
 </div>
@@ -118,7 +108,7 @@
 <script>
   (function () {
     var page = document.getElementById('page');
-    var W = 1448, H = 2081;
+    var W = 1448, H = 2024;
     function fit() {
       var vw = document.documentElement.clientWidth, phone = vw < 700;
       page.classList.toggle('m', phone);
