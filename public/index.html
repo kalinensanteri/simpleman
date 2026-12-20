@@ -17,7 +17,7 @@
 
   /* Desktop: 1448px artboard measured from "Desktop - 41.jpg" (exported at 3x), scaled to fit the
      full screen width, so it grows on large monitors too (the images are 3x, so they stay sharp). */
-  .page { position: relative; width: 1448px; height: 2144px; transform-origin: 0 0; }
+  .page { position: relative; width: 1448px; height: 2080px; transform-origin: 0 0; }
   .abs { position: absolute; display: block; }
 
   .wordmark { left: 136.7px; top: 225px; width: 340px; }
@@ -29,10 +29,10 @@
   .boxes { display: none; }
 
   /* Bigger two-line lead-in to the dishes, underlined with the pen line from Artboard191 */
-  .intro { left: 544px; top: 1080px; width: 360px; }   /* handwritten, from Artboard343 */
+  .intro { left: 571px; top: 1080px; width: 306px; }   /* handwritten, from Artboard343 */
 
   /* SM I / II / III: three columns between four hand-drawn lines */
-  .dishes { left: 211.7px; top: 1340px; width: 1038px; height: 266px; }
+  .dishes { left: 211.7px; top: 1320px; width: 1038px; height: 266px; }
   .dishes .line { position: absolute; top: 0; width: 5.67px; height: 100%; }
   .dishes .l1 { left: 0; } .dishes .l2 { left: 33.14%; } .dishes .l3 { left: 66.28%; } .dishes .l4 { left: calc(100% - 5.67px); }
   /* Top and bottom pen lines (Artboard191) close the columns into three boxes */
@@ -44,12 +44,12 @@
 
   /* Invitation to talk, under the dishes: same centred typed style as the intro, with an outlined
      button */
-  .talk { left: 556.5px; top: 1716px; width: 335px; }   /* handwritten, from Artboard357 */
-  .talkbtn { left: 0; width: 1448px; top: 1975px; text-align: center; }
+  .talk { left: 581.5px; top: 1696px; width: 285px; }   /* handwritten, from Artboard357 */
+  .talkbtn { left: 0; width: 1448px; top: 1920px; text-align: center; }
 
   /* Hand-drawn contact us button (Artboard356) */
   .talkbtn a { display: inline-block; }
-  .talkbtn img { display: block; width: 200px; }
+  .talkbtn img { display: block; width: 170px; }
   .talkbtn a:hover img { opacity: .7; }
 
   /* Phone layout (< 700px): plain top-to-bottom page at real size (no artboard scaling) */
@@ -67,15 +67,15 @@
   .zoom.open { display: flex; }
   .zoom img { display: block; max-width: 100%; max-height: calc(100vh - 90px); }
   .zoom p { font-size: 15px; color: #888; }
-  .m .intro { display: block; width: 64%; margin: 52px auto 0; }
+  .m .intro { display: block; width: 54%; margin: 52px auto 0; }
   .m .dishes { position: relative; left: 0; top: 0; width: 100%; height: 150px; margin: 40px 0 0; }
   .m .dishes .line { width: 4px; }
   .m .dishes .l4 { left: calc(100% - 4px); }
   .m .dishes .col img { height: 10px; }
   .m .dishes .hline { height: 2px; }
-  .m .talk { display: block; width: 59%; margin: 56px auto 0; }
+  .m .talk { display: block; width: 50%; margin: 56px auto 0; }
   .m .talkbtn { width: auto; margin: 20px 0 0; }
-  .m .talkbtn img { width: 150px; }
+  .m .talkbtn img { width: 128px; }
 </style>
 </head>
 <body>
@@ -108,7 +108,7 @@
 <script>
   (function () {
     var page = document.getElementById('page');
-    var W = 1448, H = 2144;
+    var W = 1448, H = 2080;
     function fit() {
       var vw = document.documentElement.clientWidth, phone = vw < 700;
       page.classList.toggle('m', phone);
