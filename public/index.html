@@ -17,7 +17,7 @@
 
   /* Desktop: 1448px artboard measured from "Desktop - 41.jpg" (exported at 3x), scaled to fit the
      full screen width, so it grows on large monitors too (the images are 3x, so they stay sharp). */
-  .page { position: relative; width: 1448px; height: 2050px; transform-origin: 0 0; }
+  .page { position: relative; width: 1448px; height: 2007px; transform-origin: 0 0; }
   .abs { position: absolute; display: block; }
 
   .wordmark { left: 136.7px; top: 225px; width: 340px; }
@@ -47,8 +47,8 @@
 
   /* Invitation to talk, under the dishes: same centred typed style as the intro, with an outlined
      button */
-  .talk { left: 581.5px; top: 1636px; width: 285px; }   /* handwritten, from Artboard357 */
-  .talkbtn { left: 0; width: 1448px; top: 1890px; text-align: center; }
+  .talk { left: 531.5px; top: 1636px; width: 385px; }   /* handwritten "…we’d love to talk." */
+  .talkbtn { left: 0; width: 1448px; top: 1847px; text-align: center; }
 
   /* Hand-drawn contact us button (Artboard356) */
   .talkbtn a { display: inline-block; }
@@ -77,7 +77,7 @@
   .m .dishes .col img { height: 10px; }
   .m .dishes .tba img { height: 14px; }
   .m .dishes .hline { height: 2px; }
-  .m .talk { display: block; width: 50%; margin: 56px auto 0; }
+  .m .talk { display: block; width: 68%; margin: 56px auto 0; }
   .m .talkbtn { width: auto; margin: 32px 0 0; }
   .m .talkbtn img { width: 128px; }
 </style>
@@ -104,7 +104,7 @@
     <div class="tba c1"><img src="img/tba.png" alt="tba"></div><div class="tba c2"><img src="img/tba.png" alt="tba"></div><div class="tba c3"><img src="img/tba.png" alt="tba"></div>
   </div>
 
-  <img class="abs talk" src="img/talk.png" alt="If you’re frustrated with today’s food options and value chain, work on the same things, or would like to bring clean food to your institution, we’d love to talk.">
+  <img class="abs talk" src="img/talk2.png" alt="If you’re frustrated with today’s food options and value chain, work on similar things, or would like to bring clean food to your institution, we’d love to talk.">
   <div class="abs talkbtn"><a href="contact.html#message"><img src="img/contact-btn.png" alt="contact us"></a></div>
 
 
@@ -113,7 +113,7 @@
 <script>
   (function () {
     var page = document.getElementById('page');
-    var W = 1448, H = 2050;
+    var W = 1448, H = 2007;
     function fit() {
       var vw = document.documentElement.clientWidth, phone = vw < 700;
       page.classList.toggle('m', phone);
