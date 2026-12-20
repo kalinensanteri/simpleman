@@ -17,7 +17,7 @@
 
   /* Desktop: 1448px artboard measured from "Desktop - 41.jpg" (exported at 3x), scaled to fit the
      screen width (never above 100%) and centred. */
-  .page { position: relative; width: 1448px; height: 2080px; transform-origin: 0 0; }
+  .page { position: relative; width: 1448px; height: 2160px; transform-origin: 0 0; }
   .abs { position: absolute; display: block; }
 
   .wordmark { left: 136.7px; top: 225px; width: 463px; }
@@ -38,20 +38,20 @@
   .dishes .c1 { left: 0; } .dishes .c2 { left: 33.14%; } .dishes .c3 { left: 66.28%; }
   .dishes .col img { display: block; height: 12.5px; }
 
+  /* Invitation to talk, under the dishes: same centred typed style as the intro, with an outlined
+     button */
+  .talk { left: 509px; top: 1640px; width: 430px; text-align: center; font-size: 17px; line-height: 22px; }
+  .talkbtn { left: 0; width: 1448px; top: 1778px; text-align: center; }
+
   /* Newspaper-style column: left-aligned text with a drop cap spanning three lines */
-  .mission { left: 588px; top: 1760px; font-size: 20.27px; line-height: 22.29px; }
+  .mission { left: 588px; top: 1960px; font-size: 20.27px; line-height: 22.29px; }
   .mission span { display: block; width: 296.7px; text-align: left; }
   .mission span::first-letter { float: left; font-size: 87.8px; line-height: 66.2px; margin: 0 9.75px 0 -1.4px; }
 
-  /* Not in the design: kept so the waitlist, contact and manifesto pages stay reachable */
-  .joinwrap { left: 0; width: 1448px; top: 1935px; text-align: center; }
-  .joinwrap a { display: inline-block; padding: 0 1.15em; height: 42px; border: 2px solid #d8d8d8; background: #fff;
+  /* Outlined button under the invitation */
+  .talkbtn a { display: inline-block; padding: 0 1.15em; height: 42px; border: 2px solid #d8d8d8; background: #fff;
     font: 21px/38px 'Times New Roman', Tinos, Times, serif; color: #111; text-decoration: none; white-space: nowrap; }
-  .joinwrap a:hover { border-color: #a0a0a0; }
-  .footer { left: 0; top: 2010px; width: 1448px; height: 32px; display: flex; justify-content: center; align-items: flex-end; }
-  .footer a { color: #111; text-decoration: none; font-size: 21px; line-height: 21px; white-space: nowrap; }
-  .footer a:hover { text-decoration: underline; }
-  .footer img { display: block; width: 30px; margin: 0 18.5px 2px 10px; }
+  .talkbtn a:hover { border-color: #a0a0a0; }
 
   /* Phone layout (< 700px): plain top-to-bottom page at real size (no artboard scaling) */
   .page.m { width: auto; height: auto; padding: 40px 24px 56px; }
@@ -61,31 +61,35 @@
   .m .listhead { width: 58%; margin: 64px auto 22px; }
   .m .strip { display: none; }
   .m .boxes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .m .boxes img { display: block; height: 150px; width: auto; }
+  .m .boxes img { display: block; height: 150px; width: auto; cursor: zoom-in; }
+  /* Phone: a tapped ingredient box opens full width; tap anywhere to close */
+  .zoom { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center;
+    flex-direction: column; gap: 14px; padding: 16px; background: rgba(255,255,255,0.97); cursor: zoom-out; }
+  .zoom.open { display: flex; }
+  .zoom img { display: block; max-width: 100%; max-height: calc(100vh - 90px); }
+  .zoom p { font-size: 15px; color: #888; }
   .m .intro { width: auto; margin: 48px 0 0; font-size: 14px; line-height: 16px; }
   .m .dishes { position: relative; left: 0; top: 0; width: 100%; height: 150px; margin: 40px 0 0; }
   .m .dishes .line { width: 4px; }
   .m .dishes .l4 { left: calc(100% - 4px); }
   .m .dishes .col img { height: 10px; }
-  .m .mission { margin: 56px auto 0; width: 230px; font-size: 15.7px; line-height: 17.3px; }
+  .m .talk { width: auto; margin: 56px 8px 0; font-size: 15px; line-height: 19px; }
+  .m .talkbtn { width: auto; margin: 20px 0 0; }
+  .m .talkbtn a { height: 38px; font-size: 18px; line-height: 34px; }
+  .m .mission { margin: 72px auto 0; width: 230px; font-size: 15.7px; line-height: 17.3px; }
   .m .mission span { width: 230px; }
   .m .mission span::first-letter { font-size: 68px; line-height: 51.3px; margin: 0 7.5px 0 -1px; }
-  .m .joinwrap { width: auto; margin: 48px 0 0; }
-  .m .joinwrap a { height: 38px; font-size: 18px; line-height: 34px; }
-  .m .footer { width: auto; height: auto; margin: 36px 0 0; }
-  .m .footer a { font-size: 16px; line-height: 16px; }
-  .m .footer img { width: 24px; margin: 0 14px 1px 8px; }
 </style>
 </head>
 <body>
 <div class="page" id="page">
-  <img class="abs wordmark" src="img/wordmark41.png" alt="simpleman">
+  <a href="index.html" aria-label="Simpleman home"><img class="abs wordmark" src="img/wordmark41.png" alt="simpleman"></a>
   <img class="abs tagline" src="img/tagline.png" alt="The most simple food company.">
 
   <img class="abs listhead" src="img/ingredient-list.png" alt="our whole ingredient list:">
   <img class="abs strip" src="img/ingredients-strip.jpg" alt="Sweet potato, rice, legumes, honey, beef, tofu, chicken, eggs, zucchini, broccoli, carrots, lime, garlic, chili, salt, pepper, avocado, olive oil">
-  <div class="abs boxes" aria-hidden="true">
-    <img src="img/box1.jpg" alt=""><img src="img/box2.jpg" alt=""><img src="img/box3.jpg" alt=""><img src="img/box4.jpg" alt=""><img src="img/box5.jpg" alt="">
+  <div class="abs boxes">
+    <img src="img/box1.jpg" alt="Sweet potato, rice, legumes, honey"><img src="img/box2.jpg" alt="Beef, tofu, chicken, eggs"><img src="img/box3.jpg" alt="Zucchini, broccoli, carrots"><img src="img/box4.jpg" alt="Lime, garlic, chili, salt, pepper"><img src="img/box5.jpg" alt="Avocado, olive oil">
   </div>
 
   <p class="abs intro">Out of these simple ingredients,<br>we focus on three of the most<br>timeless &amp; proven dishes:</p>
@@ -97,15 +101,17 @@
     <div class="col c3"><img src="img/sm3.png" alt="SM III"></div>
   </div>
 
+  <p class="abs talk">If you’re frustrated with today’s food options and value chain, want to work with us, or would like to bring clean food to your institution, we’d love to talk.</p>
+  <div class="abs talkbtn"><a href="contact.html#message">contact us</a></div>
+
   <p class="abs mission"><span>Wherever people put their minds and bodies on the line at work, nutritious, minimally processed food should be available.</span></p>
 
-  <div class="abs joinwrap"><a href="waitlist.html">join waitlist</a></div>
-  <nav class="abs footer"><a href="contact.html">contact us</a><img src="img/flower.png" alt=""><a href="manifesto.html">pursuit of real</a></nav>
 </div>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Ingredient box"><img alt=""><p>tap to close</p></div>
 <script>
   (function () {
     var page = document.getElementById('page');
-    var W = 1448, H = 2080;
+    var W = 1448, H = 2160;
     function fit() {
       var vw = document.documentElement.clientWidth, phone = vw < 700;
       page.classList.toggle('m', phone);
@@ -121,6 +127,14 @@
     }
     window.addEventListener('resize', fit);
     fit();
+
+    // Phone: tap an ingredient box to see it full width
+    var zoom = document.getElementById('zoom'), zimg = zoom.querySelector('img');
+    Array.prototype.forEach.call(document.querySelectorAll('.boxes img'), function (img) {
+      img.addEventListener('click', function () { zimg.src = img.src; zimg.alt = img.alt; zoom.classList.add('open'); });
+    });
+    zoom.addEventListener('click', function () { zoom.classList.remove('open'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zoom.classList.remove('open'); });
   })();
 </script>
 </body>

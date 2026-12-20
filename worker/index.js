@@ -1,4 +1,4 @@
-// Cloudflare Worker: Simpleman waitlist API + password-protected dataroom.
+// Cloudflare Worker: Simpleman waitlist + contact-message API and password-protected dataroom.
 // Static files are served by the [assets] config; this only runs for paths
 // that don't match a static file (e.g. /api/*, /dataroom).
 //
@@ -9,6 +9,27 @@
 
 const MAX_LEN = 2000;
 const FIELDS = ['based', 'about', 'people', 'anything_else', 'email'];
+const MESSAGE_FIELDS = ['name', 'organisation', 'email', 'message'];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// The messages table is created on first use, so no manual migration is needed.
+let messagesReady = false;
+async function ensureMessages(env) {
+  if (messagesReady) return;
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS messages (
+       id           INTEGER PRIMARY KEY AUTOINCREMENT,
+       created_at   TEXT NOT NULL DEFAULT (datetime('now')),
+       name         TEXT,
+       organisation TEXT,
+       email        TEXT NOT NULL,
+       message      TEXT NOT NULL,
+       country      TEXT,
+       user_agent   TEXT
+     )`
+  ).run();
+  messagesReady = true;
+}
 
 export default {
   async fetch(request, env) {
@@ -19,6 +40,11 @@ export default {
       if (path === '/api/waitlist') {
         if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
         return await submit(request, env);
+      }
+
+      if (path === '/api/contact') {
+        if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
+        return await submitMessage(request, env);
       }
 
       if (path === '/dataroom' || path.startsWith('/dataroom/')) {
@@ -41,15 +67,15 @@ export default {
 
 /* ---------- public: form submission ---------- */
 
-async function submit(request, env) {
-  let data;
+async function readBody(request) {
   const type = request.headers.get('content-type') || '';
-  if (type.includes('application/json')) {
-    data = await request.json().catch(() => null);
-  } else {
-    const form = await request.formData().catch(() => null);
-    data = form && Object.fromEntries(form);
-  }
+  if (type.includes('application/json')) return await request.json().catch(() => null);
+  const form = await request.formData().catch(() => null);
+  return form && Object.fromEntries(form);
+}
+
+async function submit(request, env) {
+  const data = await readBody(request);
   if (!data || typeof data !== 'object') return json({ error: 'Invalid request' }, 400);
 
   // Honeypot: real visitors never see or fill this field.
@@ -58,7 +84,7 @@ async function submit(request, env) {
   const row = {};
   for (const f of FIELDS) row[f] = String(data[f] ?? '').trim().slice(0, MAX_LEN);
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.email) || row.email.length > 254) {
+  if (!EMAIL_RE.test(row.email) || row.email.length > 254) {
     return json({ error: 'Please enter a valid email address.' }, 400);
   }
 
@@ -67,6 +93,31 @@ async function submit(request, env) {
      VALUES (?, ?, ?, ?, ?, ?, ?)`
   ).bind(
     row.based, row.about, row.people, row.anything_else, row.email,
+    request.cf?.country || null,
+    (request.headers.get('user-agent') || '').slice(0, 300)
+  ).run();
+
+  return json({ ok: true });
+}
+
+async function submitMessage(request, env) {
+  const data = await readBody(request);
+  if (!data || typeof data !== 'object') return json({ error: 'Invalid request' }, 400);
+  if (data.website) return json({ ok: true }); // honeypot
+
+  const row = {};
+  for (const f of MESSAGE_FIELDS) row[f] = String(data[f] ?? '').trim().slice(0, MAX_LEN);
+  if (!EMAIL_RE.test(row.email) || row.email.length > 254) {
+    return json({ error: 'Please enter a valid email address.' }, 400);
+  }
+  if (!row.message) return json({ error: 'Please write a message.' }, 400);
+
+  await ensureMessages(env);
+  await env.DB.prepare(
+    `INSERT INTO messages (name, organisation, email, message, country, user_agent)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  ).bind(
+    row.name, row.organisation, row.email, row.message,
     request.cf?.country || null,
     (request.headers.get('user-agent') || '').slice(0, 300)
   ).run();
@@ -111,8 +162,34 @@ async function allRows(env) {
   return results || [];
 }
 
+async function allMessages(env) {
+  await ensureMessages(env);
+  const { results } = await env.DB.prepare(
+    'SELECT * FROM messages ORDER BY created_at DESC, id DESC'
+  ).all();
+  return results || [];
+}
+
 async function dataroom(env) {
   const rows = await allRows(env);
+  const msgs = await allMessages(env);
+  const messages = msgs.length
+    ? msgs.map(m => `
+      <article class="entry">
+        <header>
+          <a class="email" href="mailto:${esc(m.email)}">${esc(m.email)}</a>
+          <span class="meta">${esc(m.created_at)} UTC${m.country ? ' · ' + esc(m.country) : ''}</span>
+          <form method="post" action="/dataroom/delete" onsubmit="return confirm('Delete this message? This cannot be undone.')">
+            <input type="hidden" name="table" value="messages"><input type="hidden" name="id" value="${m.id}"><button type="submit">delete</button>
+          </form>
+        </header>
+        <dl>
+          <dt>Name</dt><dd>${esc(m.name) || '—'}</dd>
+          <dt>Organisation</dt><dd>${esc(m.organisation) || '—'}</dd>
+          <dt>Message</dt><dd>${esc(m.message)}</dd>
+        </dl>
+      </article>`).join('')
+    : '<p class="empty">No messages yet.</p>';
   const body = rows.length
     ? rows.map(r => `
       <article class="entry">
@@ -144,6 +221,8 @@ async function dataroom(env) {
   .top { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
   .top img { width: 56px; }
   h1 { font-weight: normal; font-size: 40px; }
+  h2 { font-weight: normal; font-size: 26px; margin: 8px 0 16px; }
+  .section { margin-bottom: 56px; }
   .bar { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; font-size: 18px; }
   .bar a, button { font: 16px 'Times New Roman', Times, serif; color: #111; background: #fff;
     border: 2px solid #d8d8d8; padding: 4px 14px; text-decoration: none; cursor: pointer; }
@@ -159,8 +238,16 @@ async function dataroom(env) {
 </style></head>
 <body><main>
   <div class="top"><a href="/"><img src="/img/hat.png" alt="Simpleman"></a><h1>Dataroom</h1></div>
-  <div class="bar"><span>${rows.length} waitlist submission${rows.length === 1 ? '' : 's'}</span><a href="/dataroom/export.csv">export CSV</a></div>
-  ${body}
+  <section class="section">
+    <h2>Messages</h2>
+    <div class="bar"><span>${msgs.length} message${msgs.length === 1 ? '' : 's'} from the contact page</span></div>
+    ${messages}
+  </section>
+  <section class="section">
+    <h2>Waitlist</h2>
+    <div class="bar"><span>${rows.length} waitlist submission${rows.length === 1 ? '' : 's'}</span><a href="/dataroom/export.csv">export CSV</a></div>
+    ${body}
+  </section>
 </main></body></html>`;
 
   return new Response(html, { headers: privateHeaders('text/html; charset=utf-8') });
@@ -183,7 +270,10 @@ async function exportCsv(env) {
 async function remove(request, env) {
   const form = await request.formData();
   const id = parseInt(form.get('id'), 10);
-  if (Number.isInteger(id)) await env.DB.prepare('DELETE FROM waitlist WHERE id = ?').bind(id).run();
+  // The table name is chosen from a fixed list, never taken from the request as-is
+  const table = form.get('table') === 'messages' ? 'messages' : 'waitlist';
+  if (table === 'messages') await ensureMessages(env);
+  if (Number.isInteger(id)) await env.DB.prepare('DELETE FROM ' + table + ' WHERE id = ?').bind(id).run();
   return Response.redirect(new URL('/dataroom', request.url).toString(), 303);
 }
 

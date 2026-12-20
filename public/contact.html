@@ -16,10 +16,11 @@
   body { font-family: 'Times New Roman', Tinos, Times, serif; color: #111; }
 
   /* 1440px artboard (measured from "Desktop - 34.png"), scaled to the viewport width */
-  .page { position: relative; width: 1440px; height: 812px; transform-origin: 0 0; }
+  .page { position: relative; width: 1440px; height: 880px; transform-origin: 0 0; }
   .abs { position: absolute; display: block; }
 
-  .hat { left: 36px; top: 32px; width: 52px; }
+  /* The simpleman wordmark links back to the landing page */
+  .home { left: 36px; top: 34px; width: 130px; }
 
   /* Layout from the new "Desktop - 34.png": text only, the intro the same size as the names */
   .intro { left: 481.7px; top: 300.7px; font-size: 17px; line-height: 19.7px; white-space: nowrap; }
@@ -31,21 +32,41 @@
   .n2 { left: 736.6px; }
   .e2 { left: 735.5px; }
 
+  /* Message form under the emails: saved to the dataroom (Cloudflare Worker + D1) */
+  .ask { left: 481.7px; top: 512px; font-size: 17px; line-height: 17px; white-space: nowrap; }
+  .field { left: 481.7px; width: 442px; height: 36px; background: #e8e8e8; border: 2px solid #cfcfcf; border-radius: 0;
+    font: 16px 'Times New Roman', Tinos, Times, serif; color: #111; padding: 0 10px; outline: none; }
+  .field::placeholder { color: #8a8a8a; }
+  .field:focus { border-color: #9a9a9a; }
+  .f1 { top: 542px; } .f2 { top: 586px; } .f3 { top: 630px; }
+  textarea.field { top: 674px; height: 96px; padding: 7px 10px; resize: none; line-height: 20px; }
+  .send { left: 481.7px; top: 784px; width: 96px; height: 34px; border: 2px solid #d8d8d8; background: #fff; cursor: pointer;
+    font: 17px/30px 'Times New Roman', Tinos, Times, serif; color: #111; }
+  .send:hover { border-color: #a0a0a0; }
+  .note { left: 592px; top: 793px; font-size: 15px; color: #999; white-space: nowrap; }
+
   /* Phone layout (< 700px): the script zooms onto the content column (x 461–943), so these
      artboard sizes appear ~78% as large on a 375px-wide phone. The two people are stacked. */
-  .page.m { height: 420px; }
-  .m .hat { left: 481.7px; top: 30px; width: 60px; }
+  .page.m { height: 800px; }
+  .m .home { left: 481.7px; top: 30px; width: 150px; }
   .m .intro { top: 130px; font-size: 20px; line-height: 25px; }
   .m .name  { font-size: 20px; line-height: 20px; }
   .m .email { font-size: 20px; line-height: 20px; }
   .m .n1 { top: 220px; } .m .e1 { top: 244px; }
   .m .n2, .m .e2 { left: 481.7px; }
   .m .n2 { top: 290px; } .m .e2 { top: 314px; }
+  /* Form text stays >= 16px on screen so iOS doesn't zoom in when a field is tapped */
+  .m .ask { top: 390px; font-size: 21px; line-height: 21px; }
+  .m .field { height: 46px; font-size: 21px; }
+  .m .f1 { top: 426px; } .m .f2 { top: 482px; } .m .f3 { top: 538px; }
+  .m textarea.field { top: 594px; height: 120px; line-height: 26px; }
+  .m .send { top: 730px; width: 110px; height: 44px; font-size: 21px; line-height: 40px; }
+  .m .note { left: 481.7px; top: 790px; font-size: 18px; white-space: normal; width: 442px; }
 </style>
 </head>
 <body>
 <div class="page" id="page">
-  <a href="index.html" aria-label="Simpleman home"><img class="abs hat" src="img/hat.png" alt="Simpleman"></a>
+  <a href="index.html" aria-label="Simpleman home"><img class="abs home" src="img/wordmark41.png" alt="simpleman"></a>
 
   <p class="abs intro">We are a two-person team located in Helsinki, Finland.<br>You can contact us on any matters.</p>
 
@@ -54,12 +75,24 @@
 
   <p class="abs name n2">Santeri Kalinen</p>
   <a class="abs email e2" href="mailto:kalinensanteri@gmail.com">kalinensanteri@gmail.com</a>
+
+  <form id="message">
+    <p class="abs ask">Or leave us a message:</p>
+    <input class="abs field f1" name="name" type="text" placeholder="Name" aria-label="Name" autocomplete="name">
+    <input class="abs field f2" name="organisation" type="text" placeholder="Organisation (optional)" aria-label="Organisation" autocomplete="organization">
+    <input class="abs field f3" name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+    <textarea class="abs field" name="message" placeholder="Message" aria-label="Message" required></textarea>
+    <!-- honeypot: hidden from people, bots tend to fill it -->
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <button class="abs send" type="submit">send</button>
+    <p class="abs note" id="note"></p>
+  </form>
 </div>
 <script>
   (function () {
     var page = document.getElementById('page');
     // Desktop: show the whole 1440px artboard. Phone: zoom onto the content column.
-    var DESKTOP = { x: 0, w: 1440, h: 812 }, PHONE = { x: 461, w: 482, h: 420 };
+    var DESKTOP = { x: 0, w: 1440, h: 880 }, PHONE = { x: 461, w: 482, h: 830 };
     function fit() {
       var vw = document.documentElement.clientWidth;
       var phone = vw < 700, v = phone ? PHONE : DESKTOP, s = vw / v.w;
@@ -69,6 +102,41 @@
     }
     window.addEventListener('resize', fit);
     fit();
+
+    // Arriving from the landing page's "contact us" button (#message): bring the form into view
+    var form = document.getElementById('message');
+    if (location.hash === '#message') setTimeout(function () { form.querySelector('.ask').scrollIntoView({ block: 'center' }); }, 50);
+
+    // Save the message to the dataroom (Cloudflare Worker + D1, see /worker)
+    var note = document.getElementById('note');
+    var button = form.querySelector('.send');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      button.disabled = true;
+      note.style.color = '#999';
+      note.textContent = 'Sending…';
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+          });
+        })
+        .then(function () {
+          form.reset();
+          note.style.color = '#111';
+          note.textContent = 'Thank you. We’ll get back to you soon.';
+        })
+        .catch(function (err) {
+          note.style.color = '#a33';
+          note.textContent = err.message && err.message.indexOf('fetch') === -1
+            ? err.message : 'Could not send. Please try again.';
+        })
+        .then(function () { button.disabled = false; });
+    });
   })();
 </script>
 </body>
