@@ -11,145 +11,116 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: #fff; overflow-x: hidden; }
-  /* Clip the scaled artboard so phones cannot scroll past the end of the page */
+  /* Clip the scaled artboard so the page cannot scroll past its end */
   body { overflow: hidden; }
   body { font-family: 'Times New Roman', Tinos, Times, serif; color: #111; }
 
-  /* 1440px artboard (measured from "Desktop - 35.png"), scaled to the viewport width.
-     Desktop shows it zoomed out to ~79% and centred, so the content has wide side margins. */
-  .page { position: relative; width: 1440px; height: 1981px; transform-origin: 0 0; }
+  /* Desktop: 1448px artboard measured from "Desktop - 41.jpg" (exported at 3x), scaled to fit the
+     screen width (never above 100%) and centred. */
+  .page { position: relative; width: 1448px; height: 2080px; transform-origin: 0 0; }
   .abs { position: absolute; display: block; }
 
-  /* Desktop zoom depends on the screen (see the script); the script sets these so the logo
-     always sits ~31px from the top-left corner at the same on-screen size */
-  .logo  { left: var(--logo-left, -173px); top: var(--logo-top, 52px); width: var(--logo-w, 112px); }
-  /* Screen 1: the hand-lettered mission sentence (Artboard 72) alone, centred on the grid centre line (x 697); --title-top is set by the script */
-  .title { left: 447px; width: 500px; height: 174px; top: var(--title-top, 274px); }
-  .m .title { left: 247px; width: 900px; height: 313px; }
+  .wordmark { left: 136.7px; top: 225px; width: 463px; }
+  .tagline  { left: 141.7px; top: 327px; width: 357.3px; }
+  .listhead { left: 588.7px; top: 515px; width: 255px; }
 
-  .tile { border: 2px solid #707070; object-fit: cover; }
-  /* Row 1: the four meal photos in one line; row 2: nutrition label (left) and ingredients (right) */
-  .meal-c { left: 103px;  top: 568px; width: 243px; height: 243px; }
-  .meal-d { left: 418px;  top: 568px; width: 243px; height: 243px; }
-  .meal-a { left: 733px;  top: 568px; width: 243px; height: 243px; }
-  .meal-b { left: 1048px; top: 568px; width: 243px; height: 243px; }
-  .ingredients { left: 733px; top: 888px; width: 558px; height: 347px; }
+  /* The five ingredient boxes: one image on desktop, separate boxes on phones */
+  .strip { left: 120px; top: 691.3px; width: 1205.7px; }
+  .boxes { display: none; }
 
-  /* "join waitlist" button centred under the grid.
-     A full-width wrapper centres it (the .below fade/shift already uses transform). */
-  .joinwrap { left: 103px; width: 1188px; top: 1315px; text-align: center; }
-  .joinwrap a { display: inline-block; padding: 0 1.15em; height: 55px; border: 2px solid #d8d8d8; background: #fff;
-    font: 27.5px/51px 'Times New Roman', Tinos, Times, serif; color: #111; text-decoration: none; white-space: nowrap; }
+  .intro { left: 474px; top: 1077px; width: 500px; text-align: center; font-size: 17px; line-height: 17px; }
+
+  /* SM I / II / III: three columns between four hand-drawn lines */
+  .dishes { left: 211.7px; top: 1264px; width: 1038px; height: 266px; }
+  .dishes .line { position: absolute; top: 0; width: 5.67px; height: 100%; }
+  .dishes .l1 { left: 0; } .dishes .l2 { left: 33.14%; } .dishes .l3 { left: 66.28%; } .dishes .l4 { left: calc(100% - 5.67px); }
+  .dishes .col { position: absolute; top: 2.9%; width: 33.14%; display: flex; justify-content: center; }
+  .dishes .c1 { left: 0; } .dishes .c2 { left: 33.14%; } .dishes .c3 { left: 66.28%; }
+  .dishes .col img { display: block; height: 12.5px; }
+
+  /* Newspaper-style column: left-aligned text with a drop cap spanning three lines */
+  .mission { left: 588px; top: 1760px; font-size: 20.27px; line-height: 22.29px; }
+  .mission span { display: block; width: 296.7px; text-align: left; }
+  .mission span::first-letter { float: left; font-size: 87.8px; line-height: 66.2px; margin: 0 9.75px 0 -1.4px; }
+
+  /* Not in the design: kept so the waitlist, contact and manifesto pages stay reachable */
+  .joinwrap { left: 0; width: 1448px; top: 1935px; text-align: center; }
+  .joinwrap a { display: inline-block; padding: 0 1.15em; height: 42px; border: 2px solid #d8d8d8; background: #fff;
+    font: 21px/38px 'Times New Roman', Tinos, Times, serif; color: #111; text-decoration: none; white-space: nowrap; }
   .joinwrap a:hover { border-color: #a0a0a0; }
-  /* Phone: the layout is shrunk to fit, so make the button bigger to stay readable and tappable */
-  .m .joinwrap { top: 1300px; }
-  .m .joinwrap a { height: 100px; font-size: 48px; line-height: 96px; border-width: 3px; }
-
-  .nutrition { left: 103px; top: 888px; width: 558px; height: 347px; background: #e8e8e8; border: 2px solid #5b5b5b; }
-  .label  { left: 83px; top: 62px; width: 387px; height: 219px; background: #fff; border: 2px solid #747474; }
-  .macros { left: 66.5px; top: 46.6px; font: 23.4px/28px 'Times New Roman', Tinos, Times, serif; color: #000; }
-  .card   { left: 184px; top: 42.5px; width: 129.5px; }
-
-
-  /* Footer: "contact us", the flower drawing and "pursuit of real" sit on one line */
-  /* The footer row shares the photo grid's centre line (x 697) */
-  .footer { left: 0; top: 1560px; width: 1394px; height: 40px; display: flex; justify-content: center; align-items: flex-end; }
-  .footer a { color: #111; text-decoration: none; font-size: 27.5px; line-height: 27.5px; white-space: nowrap; }
+  .footer { left: 0; top: 2010px; width: 1448px; height: 32px; display: flex; justify-content: center; align-items: flex-end; }
+  .footer a { color: #111; text-decoration: none; font-size: 21px; line-height: 21px; white-space: nowrap; }
   .footer a:hover { text-decoration: underline; }
-  .footer img { display: block; width: 39.5px; margin: 0 24.5px 2px 13.5px; }
+  .footer img { display: block; width: 30px; margin: 0 18.5px 2px 10px; }
 
-  /* Intro (desktop and phone): the first screen shows only the logo and the title (centred
-     vertically); everything marked .below is pushed under the fold by --shift and fades in
-     when scrolled to. The script sets these per screen size. */
-  .page .below { transform: translateY(var(--shift, 0px)); }
-  .page.reveal .below { opacity: 0; transition: opacity 0.9s ease; }
-  .page.reveal .below.in { opacity: 1; }
-
+  /* Phone layout (< 700px): plain top-to-bottom page at real size (no artboard scaling) */
+  .page.m { width: auto; height: auto; padding: 40px 24px 56px; }
+  .m .abs { position: static; }
+  .m .wordmark { width: 66%; }
+  .m .tagline { width: 52%; margin: 8px 0 0 1%; }
+  .m .listhead { width: 58%; margin: 64px auto 22px; }
+  .m .strip { display: none; }
+  .m .boxes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .m .boxes img { display: block; height: 150px; width: auto; }
+  .m .intro { width: auto; margin: 48px 0 0; font-size: 14px; line-height: 16px; }
+  .m .dishes { position: relative; left: 0; top: 0; width: 100%; height: 150px; margin: 40px 0 0; }
+  .m .dishes .line { width: 4px; }
+  .m .dishes .l4 { left: calc(100% - 4px); }
+  .m .dishes .col img { height: 10px; }
+  .m .mission { margin: 56px auto 0; width: 230px; font-size: 15.7px; line-height: 17.3px; }
+  .m .mission span { width: 230px; }
+  .m .mission span::first-letter { font-size: 68px; line-height: 51.3px; margin: 0 7.5px 0 -1px; }
+  .m .joinwrap { width: auto; margin: 48px 0 0; }
+  .m .joinwrap a { height: 38px; font-size: 18px; line-height: 34px; }
+  .m .footer { width: auto; height: auto; margin: 36px 0 0; }
+  .m .footer a { font-size: 16px; line-height: 16px; }
+  .m .footer img { width: 24px; margin: 0 14px 1px 8px; }
 </style>
 </head>
 <body>
 <div class="page" id="page">
-  <img class="abs logo" src="img/hat.png" alt="Simpleman">
-  <img class="abs title" src="img/mission.png" alt="Wherever people put their minds and bodies on the line at work, nutritious, minimally processed food should be available.">
+  <img class="abs wordmark" src="img/wordmark41.png" alt="simpleman">
+  <img class="abs tagline" src="img/tagline.png" alt="The most simple food company.">
 
-
-  <img class="abs below tile grid meal-c" src="img/meal1.jpg" alt="Chicken bowl">
-  <img class="abs below tile grid meal-d" src="img/meal2.jpg" alt="Chicken bowl from above">
-  <img class="abs below tile grid meal-a" src="img/meal3.jpg" alt="Beef bowl">
-  <img class="abs below tile grid meal-b" src="img/meal4.jpg" alt="Beef bowl from above">
-  <img class="abs below tile grid ingredients" src="img/ingredients.jpg" alt="Raw ingredients">
-
-  <div class="abs below grid nutrition">
-    <div class="abs label">
-      <div class="abs macros">750K<br>49P<br>65C<br>28F</div>
-      <img class="abs card" src="img/card.png" alt="Ingredients: sweet potatoes, carrots, beef, eggs, eggplant, broccoli, spices (salt, pepper)">
-    </div>
+  <img class="abs listhead" src="img/ingredient-list.png" alt="our whole ingredient list:">
+  <img class="abs strip" src="img/ingredients-strip.jpg" alt="Sweet potato, rice, legumes, honey, beef, tofu, chicken, eggs, zucchini, broccoli, carrots, lime, garlic, chili, salt, pepper, avocado, olive oil">
+  <div class="abs boxes" aria-hidden="true">
+    <img src="img/box1.jpg" alt=""><img src="img/box2.jpg" alt=""><img src="img/box3.jpg" alt=""><img src="img/box4.jpg" alt=""><img src="img/box5.jpg" alt="">
   </div>
 
-  <div class="abs below grid joinwrap"><a href="waitlist.html">join waitlist</a></div>
+  <p class="abs intro">Out of these simple ingredients,<br>we focus on three of the most<br>timeless &amp; proven dishes:</p>
 
-  <nav class="abs below footer"><a href="contact.html">contact us</a><img src="img/flower.png" alt=""><a href="manifesto.html">pursuit of real</a></nav>
+  <div class="abs dishes">
+    <img class="line l1" src="img/vline.png" alt=""><img class="line l2" src="img/vline.png" alt=""><img class="line l3" src="img/vline.png" alt=""><img class="line l4" src="img/vline.png" alt="">
+    <div class="col c1"><img src="img/sm1.png" alt="SM I"></div>
+    <div class="col c2"><img src="img/sm2.png" alt="SM II"></div>
+    <div class="col c3"><img src="img/sm3.png" alt="SM III"></div>
+  </div>
+
+  <p class="abs mission"><span>Wherever people put their minds and bodies on the line at work, nutritious, minimally processed food should be available.</span></p>
+
+  <div class="abs joinwrap"><a href="waitlist.html">join waitlist</a></div>
+  <nav class="abs footer"><a href="contact.html">contact us</a><img src="img/flower.png" alt=""><a href="manifesto.html">pursuit of real</a></nav>
 </div>
 <script>
   (function () {
     var page = document.getElementById('page');
-    var title = page.querySelector('.title');
-    // Two screens on every device. Screen 1 = logo + the mission sentence, centred. Screen 2 = the
-    // text, photos and footer, zoomed so the whole block fits the screen height and centred.
-    //   Desktop: never wider than ~65% of the screen, so there are wide side margins.
-    //   Phone:   the photo grid fills the width with ~24px side margins.
-    var CONTENT_TOP = 568;  // top of the meal photo row
-    var CONTENT_H = 1032;   // meal photo row down to the footer
-    var FIT_H = 1203;       // CONTENT_H plus breathing room above and below
-    var CENTER_X = 697;     // horizontal centre of the photo grid
-    var DESKTOP = { maxW: 1820, logo: { left: 36, top: 32, w: 52 } };
-    var PHONE   = { maxW: 1362, logo: { left: 24, top: 24, w: 40 } };
-    var lastW = 0, lastH = 0;
+    var W = 1448, H = 2080;
     function fit() {
-      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      var phone = vw < 700;
-      // Phone browsers resize the screen height while scrolling (address bar); ignore that so
-      // the page doesn't jump, and only refit when the width actually changes.
-      if (phone && vw === lastW && lastH) vh = lastH;
-      lastW = vw; lastH = vh;
-      var v = phone ? PHONE : DESKTOP;
+      var vw = document.documentElement.clientWidth, phone = vw < 700;
       page.classList.toggle('m', phone);
-      var s = Math.min(vw / v.maxW, vh / FIT_H);
-      var x0 = CENTER_X - vw / (2 * s);   // artboard x shown at the left edge of the screen
-      var screenH = vh / s;               // one screen height in artboard px
-      page.style.setProperty('--title-top', Math.round((screenH - title.offsetHeight) / 2) + 'px');
-      // Centre the content block vertically within the second screen
-      var shift = Math.round(screenH + (screenH - CONTENT_H) / 2 - CONTENT_TOP);
-      page.style.setProperty('--shift', shift + 'px');
-      page.style.setProperty('--logo-left', (x0 + v.logo.left / s) + 'px');
-      page.style.setProperty('--logo-top', (v.logo.top / s) + 'px');
-      page.style.setProperty('--logo-w', (v.logo.w / s) + 'px');
-      page.style.transform = 'scale(' + s + ') translateX(' + (-x0) + 'px)';
-      document.body.style.height = (2 * vh) + 'px';
+      if (phone) {
+        page.style.transform = 'none';
+        document.body.style.height = 'auto';
+      } else {
+        var s = Math.min(vw / W, 1);
+        var x = (vw - W * s) / 2 / s;   // centre the artboard when the screen is wider than it
+        page.style.transform = 'scale(' + s + ') translateX(' + x + 'px)';
+        document.body.style.height = (H * s) + 'px';
+      }
     }
     window.addEventListener('resize', fit);
     fit();
-
-    // Desktop: fade each part in once it has scrolled into view (or been scrolled past,
-    // e.g. after jumping straight to the bottom), so nothing can stay hidden.
-    var hidden = Array.prototype.slice.call(document.querySelectorAll('.below'));
-    var queued = false;
-    function reveal() {
-      queued = false;
-      var limit = window.innerHeight * 0.9;
-      // At the very bottom of the page, show everything (the footer never reaches the 90% line)
-      var atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-      hidden = hidden.filter(function (el) {
-        if (atBottom || el.getBoundingClientRect().top < limit) { el.classList.add('in'); return false; }
-        return true;
-      });
-      if (!hidden.length) window.removeEventListener('scroll', onScroll);
-    }
-    function onScroll() { if (!queued) { queued = true; requestAnimationFrame(reveal); } }
-    page.classList.add('reveal');
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    reveal();
   })();
 </script>
 </body>

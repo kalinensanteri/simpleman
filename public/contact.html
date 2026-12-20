@@ -21,26 +21,26 @@
 
   .hat { left: 36px; top: 32px; width: 52px; }
 
-  .intro { left: 478px; top: 266.5px; font-size: 22px; line-height: 27px; white-space: nowrap; }
+  /* Layout from the new "Desktop - 34.png": text only, the intro the same size as the names */
+  .intro { left: 481.7px; top: 300.7px; font-size: 17px; line-height: 19.7px; white-space: nowrap; }
 
-  .person { width: 119px; height: 113px; }
-  .p1 { left: 479px; top: 391px; }
-  .p2 { left: 698px; top: 391px; }
-
-  .name  { top: 516px; font-size: 13.2px; line-height: 13.2px; white-space: nowrap; }
-  .email { top: 531px; font-size: 14px; line-height: 14px; white-space: nowrap; color: #b8b8b8; text-decoration: none; }
+  .name  { top: 413px; font-size: 17px; line-height: 17px; white-space: nowrap; }
+  .email { top: 431.5px; font-size: 17px; line-height: 17px; white-space: nowrap; color: #b8b8b8; text-decoration: none; }
   .email:hover { color: #777; }
-  .n1, .e1 { left: 479.5px; }
-  .n2, .e2 { left: 698.5px; }
+  .n1, .e1 { left: 481.7px; }
+  .n2 { left: 736.6px; }
+  .e2 { left: 735.5px; }
 
-  /* Phone layout (< 700px): the script zooms onto the content column (x 439–1002),
-     so these artboard sizes appear ~67% as large on a 375px-wide phone. */
-  .page.m { height: 520px; }
-  .m .hat { left: 457px; top: 30px; width: 76px; }
-  .m .intro { top: 185.5px; }
-  .m .p1, .m .p2 { top: 310px; }
-  .m .name  { top: 435px; font-size: 20px; line-height: 20px; }
-  .m .email { top: 459px; font-size: 20px; line-height: 20px; }
+  /* Phone layout (< 700px): the script zooms onto the content column (x 461–943), so these
+     artboard sizes appear ~78% as large on a 375px-wide phone. The two people are stacked. */
+  .page.m { height: 420px; }
+  .m .hat { left: 481.7px; top: 30px; width: 60px; }
+  .m .intro { top: 130px; font-size: 20px; line-height: 25px; }
+  .m .name  { font-size: 20px; line-height: 20px; }
+  .m .email { font-size: 20px; line-height: 20px; }
+  .m .n1 { top: 220px; } .m .e1 { top: 244px; }
+  .m .n2, .m .e2 { left: 481.7px; }
+  .m .n2 { top: 290px; } .m .e2 { top: 314px; }
 </style>
 </head>
 <body>
@@ -49,11 +49,9 @@
 
   <p class="abs intro">We are a two-person team located in Helsinki, Finland.<br>You can contact us on any matters.</p>
 
-  <img class="abs person p1" src="img/person1.png" alt="Niilo Tallberg">
   <p class="abs name n1">Niilo Tallberg</p>
   <a class="abs email e1" href="mailto:tallbergniilo@gmail.com">tallbergniilo@gmail.com</a>
 
-  <img class="abs person p2" src="img/person2.png" alt="Santeri Kalinen">
   <p class="abs name n2">Santeri Kalinen</p>
   <a class="abs email e2" href="mailto:kalinensanteri@gmail.com">kalinensanteri@gmail.com</a>
 </div>
@@ -61,7 +59,7 @@
   (function () {
     var page = document.getElementById('page');
     // Desktop: show the whole 1440px artboard. Phone: zoom onto the content column.
-    var DESKTOP = { x: 0, w: 1440, h: 812 }, PHONE = { x: 439, w: 563, h: 520 };
+    var DESKTOP = { x: 0, w: 1440, h: 812 }, PHONE = { x: 461, w: 482, h: 420 };
     function fit() {
       var vw = document.documentElement.clientWidth;
       var phone = vw < 700, v = phone ? PHONE : DESKTOP, s = vw / v.w;
