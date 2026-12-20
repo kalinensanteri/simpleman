@@ -49,9 +49,16 @@
   .mission span::first-letter { float: left; font-size: 87.8px; line-height: 66.2px; margin: 0 9.75px 0 -1.4px; }
 
   /* Outlined button under the invitation */
-  .talkbtn a { display: inline-block; padding: 0 1.15em; height: 42px; border: 2px solid #d8d8d8; background: #fff;
-    font: 21px/38px 'Times New Roman', Tinos, Times, serif; color: #111; text-decoration: none; white-space: nowrap; }
-  .talkbtn a:hover { border-color: #a0a0a0; }
+  /* Hand-drawn frame like the ingredient boxes: the pen line from Artboard192 on all four sides */
+  .talkbtn a { display: inline-block; padding: 0 1.15em; height: 44px; color: #111; text-decoration: none; white-space: nowrap;
+    font: 21px/44px 'Times New Roman', Tinos, Times, serif;
+    background:
+      url(img/line-h.png) left top / 100% 2.5px no-repeat,
+      url(img/line-h.png) left bottom / 100% 2.5px no-repeat,
+      url(img/line-v.png) left top / 2.5px 100% no-repeat,
+      url(img/line-v.png) right top / 2.5px 100% no-repeat,
+      #fff; }
+  .talkbtn a:hover { background-color: #f2f2f2; }
 
   /* Phone layout (< 700px): plain top-to-bottom page at real size (no artboard scaling) */
   .page.m { width: auto; height: auto; padding: 40px 24px 56px; }
@@ -75,7 +82,7 @@
   .m .dishes .col img { height: 10px; }
   .m .talk { width: auto; margin: 56px 8px 0; font-size: 15px; line-height: 19px; }
   .m .talkbtn { width: auto; margin: 20px 0 0; }
-  .m .talkbtn a { height: 38px; font-size: 18px; line-height: 34px; }
+  .m .talkbtn a { height: 40px; font-size: 18px; line-height: 40px; background-size: 100% 1.5px, 100% 1.5px, 1.5px 100%, 1.5px 100%; }
   .m .mission { margin: 72px auto 0; width: 230px; font-size: 15.7px; line-height: 17.3px; }
   .m .mission span { width: 230px; }
   .m .mission span::first-letter { font-size: 68px; line-height: 51.3px; margin: 0 7.5px 0 -1px; }
