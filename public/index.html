@@ -17,11 +17,11 @@
 
   /* Desktop: 1448px artboard measured from "Desktop - 41.jpg" (exported at 3x), scaled to fit the
      full screen width, so it grows on large monitors too (the images are 3x, so they stay sharp). */
-  .page { position: relative; width: 1448px; height: 2114px; transform-origin: 0 0; }
+  .page { position: relative; width: 1448px; height: 1969px; transform-origin: 0 0; }
   .abs { position: absolute; display: block; }
 
-  .wordmark { left: 136.7px; top: 225px; width: 463px; }
-  .tagline  { left: 141.7px; top: 327px; width: 357.3px; }
+  .wordmark { left: 136.7px; top: 225px; width: 340px; }
+  .tagline  { left: 140.4px; top: 300px; width: 262px; }
   .listhead { left: 588.7px; top: 515px; width: 255px; }
 
   /* The five ingredient boxes: one image on desktop, separate boxes on phones */
@@ -29,11 +29,11 @@
   .boxes { display: none; }
 
   /* Bigger two-line lead-in to the dishes, underlined with the pen line from Artboard191 */
-  .intro { left: 274px; top: 1080px; width: 900px; text-align: center; font-size: 41px; line-height: 48px; }
-  .rule { left: 307.5px; top: 1203px; width: 833px; height: 2.5px; }
+  .intro { left: 274px; top: 1080px; width: 900px; text-align: center; font-size: 27px; line-height: 34px; }
+  .rule { left: 444px; top: 1170px; width: 560px; height: 2.5px; }
 
   /* SM I / II / III: three columns between four hand-drawn lines */
-  .dishes { left: 211.7px; top: 1392px; width: 1038px; height: 266px; }
+  .dishes { left: 211.7px; top: 1300px; width: 1038px; height: 266px; }
   .dishes .line { position: absolute; top: 0; width: 5.67px; height: 100%; }
   .dishes .l1 { left: 0; } .dishes .l2 { left: 33.14%; } .dishes .l3 { left: 66.28%; } .dishes .l4 { left: calc(100% - 5.67px); }
   /* Top and bottom pen lines (Artboard191) close the columns into three boxes */
@@ -45,8 +45,8 @@
 
   /* Invitation to talk, under the dishes: same centred typed style as the intro, with an outlined
      button */
-  .talk { left: 274px; top: 1768px; width: 900px; text-align: center; font-size: 41px; line-height: 48px; }
-  .talkbtn { left: 0; width: 1448px; top: 1960px; text-align: center; }
+  .talk { left: 404px; top: 1676px; width: 640px; text-align: center; font-size: 27px; line-height: 34px; }
+  .talkbtn { left: 0; width: 1448px; top: 1815px; text-align: center; }
 
   /* Outlined button under the invitation */
   /* Hand-drawn frame like the ingredient boxes: the pen line from Artboard192 on all four sides */
@@ -119,7 +119,7 @@
 <script>
   (function () {
     var page = document.getElementById('page');
-    var W = 1448, H = 2114;
+    var W = 1448, H = 1969;
     function fit() {
       var vw = document.documentElement.clientWidth, phone = vw < 700;
       page.classList.toggle('m', phone);
