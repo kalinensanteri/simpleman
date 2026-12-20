@@ -17,7 +17,7 @@
 
   /* Desktop: 1448px artboard measured from "Desktop - 41.jpg" (exported at 3x), scaled to fit the
      full screen width, so it grows on large monitors too (the images are 3x, so they stay sharp). */
-  .page { position: relative; width: 1448px; height: 1930px; transform-origin: 0 0; }
+  .page { position: relative; width: 1448px; height: 2058px; transform-origin: 0 0; }
   .abs { position: absolute; display: block; }
 
   .wordmark { left: 136.7px; top: 225px; width: 463px; }
@@ -28,10 +28,12 @@
   .strip { left: 120px; top: 691.3px; width: 1205.7px; }
   .boxes { display: none; }
 
-  .intro { left: 474px; top: 1077px; width: 500px; text-align: center; font-size: 17px; line-height: 17px; }
+  /* Bigger two-line lead-in to the dishes, underlined with the pen line from Artboard191 */
+  .intro { left: 274px; top: 1080px; width: 900px; text-align: center; font-size: 41px; line-height: 48px; }
+  .rule { left: 307.5px; top: 1203px; width: 833px; height: 2.5px; }
 
   /* SM I / II / III: three columns between four hand-drawn lines */
-  .dishes { left: 211.7px; top: 1264px; width: 1038px; height: 266px; }
+  .dishes { left: 211.7px; top: 1392px; width: 1038px; height: 266px; }
   .dishes .line { position: absolute; top: 0; width: 5.67px; height: 100%; }
   .dishes .l1 { left: 0; } .dishes .l2 { left: 33.14%; } .dishes .l3 { left: 66.28%; } .dishes .l4 { left: calc(100% - 5.67px); }
   .dishes .col { position: absolute; top: 2.9%; width: 33.14%; display: flex; justify-content: center; }
@@ -40,8 +42,8 @@
 
   /* Invitation to talk, under the dishes: same centred typed style as the intro, with an outlined
      button */
-  .talk { left: 509px; top: 1640px; width: 430px; text-align: center; font-size: 17px; line-height: 22px; }
-  .talkbtn { left: 0; width: 1448px; top: 1778px; text-align: center; }
+  .talk { left: 509px; top: 1768px; width: 430px; text-align: center; font-size: 17px; line-height: 22px; }
+  .talkbtn { left: 0; width: 1448px; top: 1906px; text-align: center; }
 
   /* Outlined button under the invitation */
   /* Hand-drawn frame like the ingredient boxes: the pen line from Artboard192 on all four sides */
@@ -70,7 +72,9 @@
   .zoom.open { display: flex; }
   .zoom img { display: block; max-width: 100%; max-height: calc(100vh - 90px); }
   .zoom p { font-size: 15px; color: #888; }
-  .m .intro { width: auto; margin: 48px 0 0; font-size: 14px; line-height: 16px; }
+  .m .intro { width: auto; margin: 52px 0 0; font-size: 19px; line-height: 24px; }
+  .m .intro br { display: none; }
+  .m .rule { width: 86%; height: 1.5px; margin: 16px auto 0; }
   .m .dishes { position: relative; left: 0; top: 0; width: 100%; height: 150px; margin: 40px 0 0; }
   .m .dishes .line { width: 4px; }
   .m .dishes .l4 { left: calc(100% - 4px); }
@@ -91,7 +95,8 @@
     <img src="img/box1.jpg" alt="Sweet potato, rice, legumes, honey"><img src="img/box2.jpg" alt="Beef, tofu, chicken, eggs"><img src="img/box3.jpg" alt="Zucchini, broccoli, carrots"><img src="img/box4.jpg" alt="Lime, garlic, chili, salt, pepper"><img src="img/box5.jpg" alt="Avocado, olive oil">
   </div>
 
-  <p class="abs intro">Out of these simple ingredients,<br>we focus on three of the most<br>timeless &amp; proven dishes:</p>
+  <p class="abs intro">Out of these simple ingredients, we focus on<br> three of the most timeless &amp; proven dishes:</p>
+  <img class="abs rule" src="img/line-long.png" alt="">
 
   <div class="abs dishes">
     <img class="line l1" src="img/vline.png" alt=""><img class="line l2" src="img/vline.png" alt=""><img class="line l3" src="img/vline.png" alt=""><img class="line l4" src="img/vline.png" alt="">
@@ -109,7 +114,7 @@
 <script>
   (function () {
     var page = document.getElementById('page');
-    var W = 1448, H = 1930;
+    var W = 1448, H = 2058;
     function fit() {
       var vw = document.documentElement.clientWidth, phone = vw < 700;
       page.classList.toggle('m', phone);
