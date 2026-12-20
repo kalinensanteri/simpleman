@@ -17,7 +17,7 @@
 
   /* Desktop: 1448px artboard measured from "Desktop - 41.jpg" (exported at 3x), scaled to fit the
      full screen width, so it grows on large monitors too (the images are 3x, so they stay sharp). */
-  .page { position: relative; width: 1448px; height: 2058px; transform-origin: 0 0; }
+  .page { position: relative; width: 1448px; height: 2114px; transform-origin: 0 0; }
   .abs { position: absolute; display: block; }
 
   .wordmark { left: 136.7px; top: 225px; width: 463px; }
@@ -42,8 +42,8 @@
 
   /* Invitation to talk, under the dishes: same centred typed style as the intro, with an outlined
      button */
-  .talk { left: 509px; top: 1768px; width: 430px; text-align: center; font-size: 17px; line-height: 22px; }
-  .talkbtn { left: 0; width: 1448px; top: 1906px; text-align: center; }
+  .talk { left: 274px; top: 1768px; width: 900px; text-align: center; font-size: 41px; line-height: 48px; }
+  .talkbtn { left: 0; width: 1448px; top: 1960px; text-align: center; }
 
   /* Outlined button under the invitation */
   /* Hand-drawn frame like the ingredient boxes: the pen line from Artboard192 on all four sides */
@@ -79,7 +79,7 @@
   .m .dishes .line { width: 4px; }
   .m .dishes .l4 { left: calc(100% - 4px); }
   .m .dishes .col img { height: 10px; }
-  .m .talk { width: auto; margin: 56px 8px 0; font-size: 15px; line-height: 19px; }
+  .m .talk { width: auto; margin: 56px 0 0; font-size: 19px; line-height: 24px; }
   .m .talkbtn { width: auto; margin: 20px 0 0; }
   .m .talkbtn a { height: 40px; font-size: 18px; line-height: 40px; background-size: 100% 1.5px, 100% 1.5px, 1.5px 100%, 1.5px 100%; }
 </style>
@@ -114,7 +114,7 @@
 <script>
   (function () {
     var page = document.getElementById('page');
-    var W = 1448, H = 2058;
+    var W = 1448, H = 2114;
     function fit() {
       var vw = document.documentElement.clientWidth, phone = vw < 700;
       page.classList.toggle('m', phone);
