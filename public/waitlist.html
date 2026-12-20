@@ -10,7 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Tinos&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #fff; overflow-x: hidden; }
+  /* Barely-there paper tone; the drawings are multiplied onto it so their white scan backgrounds disappear */
+  :root { --paper: #fbfaf6; }
+  html, body { background: var(--paper); overflow-x: hidden; }
+  .page { background: var(--paper); }
+  img { mix-blend-mode: multiply; }
   /* Clip the scaled artboard so phones cannot scroll past the end of the page */
   body { overflow: hidden; }
   body { font-family: 'Times New Roman', Tinos, Times, serif; color: #111; }
@@ -40,7 +44,7 @@
 
   .send {
     left: 109px; top: 1130px; width: 120px; height: 34px;
-    border: 2px solid #d8d8d8; background: #fff; cursor: pointer;
+    border: 2px solid #d8d8d8; background: var(--paper); cursor: pointer;
     font: 17px/30px 'Times New Roman', Tinos, Times, serif; color: #111;
   }
   .send:hover { border-color: #a0a0a0; }

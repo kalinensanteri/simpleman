@@ -10,7 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Tinos&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #fff; overflow-x: hidden; }
+  /* Barely-there paper tone; the drawings are multiplied onto it so their white scan backgrounds disappear */
+  :root { --paper: #fbfaf6; }
+  html, body { background: var(--paper); overflow-x: hidden; }
+  .page { background: var(--paper); }
+  img { mix-blend-mode: multiply; }
   /* Clip the scaled artboard so the page cannot scroll past its end */
   body { overflow: hidden; }
   body { font-family: 'Times New Roman', Tinos, Times, serif; color: #111; }
@@ -66,7 +70,7 @@
   .m .boxes img { display: block; height: 150px; width: auto; cursor: zoom-in; }
   /* Phone: a tapped ingredient box opens full width; tap anywhere to close */
   .zoom { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center;
-    flex-direction: column; gap: 14px; padding: 16px; background: rgba(255,255,255,0.97); cursor: zoom-out; }
+    flex-direction: column; gap: 14px; padding: 16px; background: rgba(251,250,246,0.97); cursor: zoom-out; }
   .zoom.open { display: flex; }
   .zoom img { display: block; max-width: 100%; max-height: calc(100vh - 90px); }
   .zoom p { font-size: 15px; color: #888; }

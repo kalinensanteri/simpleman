@@ -10,7 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Tinos&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: #fff; overflow-x: hidden; }
+  /* Barely-there paper tone; the drawings are multiplied onto it so their white scan backgrounds disappear */
+  :root { --paper: #fbfaf6; }
+  html, body { background: var(--paper); overflow-x: hidden; }
+  .page { background: var(--paper); }
+  img { mix-blend-mode: multiply; }
   /* Clip the scaled artboard so phones cannot scroll past the end of the page */
   body { overflow: hidden; }
   body { font-family: 'Times New Roman', Tinos, Times, serif; color: #111; }
@@ -25,8 +29,10 @@
   /* Layout from the new "Desktop - 34.png": text only, the intro the same size as the names */
   .intro { left: 481.7px; top: 200px; width: 290px; }   /* handwritten "We are a two-person team…" */
 
-  .name  { top: 359px; font-size: 17px; line-height: 17px; white-space: nowrap; }
-  .email { top: 377.5px; font-size: 17px; line-height: 17px; white-space: nowrap; color: #b8b8b8; text-decoration: none; }
+  /* Handwritten names: heights set so their capitals match the rest of the handwriting */
+  .name.n1 { top: 349px; height: 28px; transform: rotate(5deg); transform-origin: 0 60%; }   /* the writing climbs ~5°: level it */
+  .name.n2 { top: 349px; height: 24px; }
+  .email { top: 384px; font-size: 17px; line-height: 17px; white-space: nowrap; color: #b8b8b8; text-decoration: none; }
   .email:hover { color: #777; }
   .n1, .e1 { left: 481.7px; }
   .n2 { left: 736.6px; }
@@ -48,7 +54,7 @@
   .field:focus { border-color: #9a9a9a; }
   .f1 { top: 488px; } .f2 { top: 532px; } .f3 { top: 576px; }
   textarea.field { top: 620px; height: 96px; padding: 7px 10px; resize: none; line-height: 20px; }
-  .send { left: 481.7px; top: 730px; width: 96px; height: 34px; border: 2px solid #d8d8d8; background: #fff; cursor: pointer;
+  .send { left: 481.7px; top: 730px; width: 96px; height: 34px; border: 2px solid #d8d8d8; background: var(--paper); cursor: pointer;
     font: 17px/30px 'Times New Roman', Tinos, Times, serif; color: #111; }
   .send:hover { border-color: #a0a0a0; }
   .note { left: 592px; top: 739px; font-size: 15px; color: #999; white-space: nowrap; }
@@ -58,11 +64,12 @@
   .page.m { height: 945px; }
   .m .home { left: 481.7px; top: 30px; width: 150px; }
   .m .intro { top: 105px; width: 350px; }
-  .m .name  { font-size: 20px; line-height: 20px; }
+  .m .name.n1 { top: 273px; height: 33px; }
+  .m .name.n2 { top: 344px; height: 28px; }
   .m .email { font-size: 20px; line-height: 20px; }
-  .m .n1 { top: 285px; } .m .e1 { top: 309px; }
+  .m .e1 { top: 318px; }
   .m .n2, .m .e2 { left: 481.7px; }
-  .m .n2 { top: 355px; } .m .e2 { top: 379px; }
+  .m .e2 { top: 381px; }
   /* Form text stays >= 16px on screen so iOS doesn't zoom in when a field is tapped */
   .m .ask { top: 448px; height: 30px; }
   .m .ph-name { top: 505.5px; height: 17px; }
@@ -83,10 +90,10 @@
 
   <img class="abs intro" src="img/c-intro.png" alt="We are a two-person team located in Helsinki, Finland. You can contact us on any matters.">
 
-  <p class="abs name n1">Niilo Tallberg</p>
+  <img class="abs name n1" src="img/c-n1.png" alt="Niilo Tallberg">
   <a class="abs email e1" href="mailto:tallbergniilo@gmail.com">tallbergniilo@gmail.com</a>
 
-  <p class="abs name n2">Santeri Kalinen</p>
+  <img class="abs name n2" src="img/c-n2.png" alt="Santeri Kalinen">
   <a class="abs email e2" href="mailto:kalinensanteri@gmail.com">kalinensanteri@gmail.com</a>
 
   <form id="message">
