@@ -17,7 +17,7 @@
 
   /* Desktop: 1448px artboard measured from "Desktop - 41.jpg" (exported at 3x), scaled to fit the
      full screen width, so it grows on large monitors too (the images are 3x, so they stay sharp). */
-  .page { position: relative; width: 1448px; height: 2080px; transform-origin: 0 0; }
+  .page { position: relative; width: 1448px; height: 2110px; transform-origin: 0 0; }
   .abs { position: absolute; display: block; }
 
   .wordmark { left: 136.7px; top: 225px; width: 340px; }
@@ -41,11 +41,13 @@
   .dishes .col { position: absolute; top: 9%; width: 33.14%; display: flex; justify-content: center; }
   .dishes .c1 { left: 0; } .dishes .c2 { left: 33.14%; } .dishes .c3 { left: 66.28%; }
   .dishes .col img { display: block; height: 12.5px; }
+  /* Placeholder until the dishes are announced */
+  .dishes .tba { position: absolute; top: 46%; width: 33.14%; text-align: center; font-size: 18px; line-height: 18px; color: #999; }
 
   /* Invitation to talk, under the dishes: same centred typed style as the intro, with an outlined
      button */
   .talk { left: 581.5px; top: 1696px; width: 285px; }   /* handwritten, from Artboard357 */
-  .talkbtn { left: 0; width: 1448px; top: 1920px; text-align: center; }
+  .talkbtn { left: 0; width: 1448px; top: 1950px; text-align: center; }
 
   /* Hand-drawn contact us button (Artboard356) */
   .talkbtn a { display: inline-block; }
@@ -72,9 +74,10 @@
   .m .dishes .line { width: 4px; }
   .m .dishes .l4 { left: calc(100% - 4px); }
   .m .dishes .col img { height: 10px; }
+  .m .dishes .tba { font-size: 13px; line-height: 13px; }
   .m .dishes .hline { height: 2px; }
   .m .talk { display: block; width: 50%; margin: 56px auto 0; }
-  .m .talkbtn { width: auto; margin: 20px 0 0; }
+  .m .talkbtn { width: auto; margin: 32px 0 0; }
   .m .talkbtn img { width: 128px; }
 </style>
 </head>
@@ -97,6 +100,7 @@
     <div class="col c1"><img src="img/sm1.png" alt="SM I"></div>
     <div class="col c2"><img src="img/sm2.png" alt="SM II"></div>
     <div class="col c3"><img src="img/sm3.png" alt="SM III"></div>
+    <p class="tba c1">tba</p><p class="tba c2">tba</p><p class="tba c3">tba</p>
   </div>
 
   <img class="abs talk" src="img/talk.png" alt="If you’re frustrated with today’s food options and value chain, work on the same things, or would like to bring clean food to your institution, we’d love to talk.">
@@ -108,7 +112,7 @@
 <script>
   (function () {
     var page = document.getElementById('page');
-    var W = 1448, H = 2080;
+    var W = 1448, H = 2110;
     function fit() {
       var vw = document.documentElement.clientWidth, phone = vw < 700;
       page.classList.toggle('m', phone);
