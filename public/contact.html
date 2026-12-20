@@ -20,7 +20,7 @@
   .abs { position: absolute; display: block; }
 
   /* The simpleman wordmark links back to the landing page */
-  .home { left: 36px; top: 34px; width: 130px; }
+  .home { left: 24.4px; top: 34px; width: 130px; }   /* 36px on screen after the 11.6px centring shift */
 
   /* Layout from the new "Desktop - 34.png": text only, the intro the same size as the names */
   .intro { left: 481.7px; top: 300.7px; font-size: 17px; line-height: 19.7px; white-space: nowrap; }
@@ -92,7 +92,8 @@
   (function () {
     var page = document.getElementById('page');
     // Desktop: show the whole 1440px artboard. Phone: zoom onto the content column.
-    var DESKTOP = { x: 0, w: 1440, h: 880 }, PHONE = { x: 461, w: 482, h: 830 };
+    // DESKTOP x shifts the form column (481.7 + 446px wide) to the exact centre of the screen
+    var DESKTOP = { x: -11.6, w: 1440, h: 880 }, PHONE = { x: 461, w: 482, h: 830 };
     function fit() {
       var vw = document.documentElement.clientWidth;
       var phone = vw < 700, v = phone ? PHONE : DESKTOP, s = vw / v.w;
