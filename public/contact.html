@@ -23,31 +23,31 @@
   .home { left: 24.4px; top: 34px; width: 130px; }   /* 36px on screen after the 11.6px centring shift */
 
   /* Layout from the new "Desktop - 34.png": text only, the intro the same size as the names */
-  .intro { left: 481.7px; top: 300.7px; font-size: 17px; line-height: 19.7px; white-space: nowrap; }
+  .intro { left: 481.7px; top: 246.7px; font-size: 17px; line-height: 19.7px; white-space: nowrap; }
 
-  .name  { top: 413px; font-size: 17px; line-height: 17px; white-space: nowrap; }
-  .email { top: 431.5px; font-size: 17px; line-height: 17px; white-space: nowrap; color: #b8b8b8; text-decoration: none; }
+  .name  { top: 359px; font-size: 17px; line-height: 17px; white-space: nowrap; }
+  .email { top: 377.5px; font-size: 17px; line-height: 17px; white-space: nowrap; color: #b8b8b8; text-decoration: none; }
   .email:hover { color: #777; }
   .n1, .e1 { left: 481.7px; }
   .n2 { left: 736.6px; }
   .e2 { left: 735.5px; }
 
   /* Message form under the emails: saved to the dataroom (Cloudflare Worker + D1) */
-  .ask { left: 481.7px; top: 512px; font-size: 17px; line-height: 17px; white-space: nowrap; }
+  .ask { left: 481.7px; top: 458px; font-size: 17px; line-height: 17px; white-space: nowrap; }
   .field { left: 481.7px; width: 442px; height: 36px; background: #e8e8e8; border: 2px solid #cfcfcf; border-radius: 0;
     font: 16px 'Times New Roman', Tinos, Times, serif; color: #111; padding: 0 10px; outline: none; }
   .field::placeholder { color: #8a8a8a; }
   .field:focus { border-color: #9a9a9a; }
-  .f1 { top: 542px; } .f2 { top: 586px; } .f3 { top: 630px; }
-  textarea.field { top: 674px; height: 96px; padding: 7px 10px; resize: none; line-height: 20px; }
-  .send { left: 481.7px; top: 784px; width: 96px; height: 34px; border: 2px solid #d8d8d8; background: #fff; cursor: pointer;
+  .f1 { top: 488px; } .f2 { top: 532px; } .f3 { top: 576px; }
+  textarea.field { top: 620px; height: 96px; padding: 7px 10px; resize: none; line-height: 20px; }
+  .send { left: 481.7px; top: 730px; width: 96px; height: 34px; border: 2px solid #d8d8d8; background: #fff; cursor: pointer;
     font: 17px/30px 'Times New Roman', Tinos, Times, serif; color: #111; }
   .send:hover { border-color: #a0a0a0; }
-  .note { left: 592px; top: 793px; font-size: 15px; color: #999; white-space: nowrap; }
+  .note { left: 592px; top: 739px; font-size: 15px; color: #999; white-space: nowrap; }
 
   /* Phone layout (< 700px): the script zooms onto the content column (x 461–943), so these
      artboard sizes appear ~78% as large on a 375px-wide phone. The two people are stacked. */
-  .page.m { height: 800px; }
+  .page.m { height: 880px; }
   .m .home { left: 481.7px; top: 30px; width: 150px; }
   .m .intro { top: 130px; font-size: 20px; line-height: 25px; }
   .m .name  { font-size: 20px; line-height: 20px; }
@@ -93,7 +93,7 @@
     var page = document.getElementById('page');
     // Desktop: show the whole 1440px artboard. Phone: zoom onto the content column.
     // DESKTOP x shifts the form column (481.7 + 446px wide) to the exact centre of the screen
-    var DESKTOP = { x: -11.6, w: 1440, h: 880 }, PHONE = { x: 461, w: 482, h: 830 };
+    var DESKTOP = { x: -11.6, w: 1440, h: 880 }, PHONE = { x: 461, w: 482, h: 880 };
     function fit() {
       var vw = document.documentElement.clientWidth;
       var phone = vw < 700, v = phone ? PHONE : DESKTOP, s = vw / v.w;
